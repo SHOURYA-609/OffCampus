@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#F6F2E6" />
+  <meta name="description" content="OffCampus is your smart academic assistant for timetable planning, assignment tracking, study planning and academic support." />
+  <title>OffCampus — Your Smart Academic Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-brand"><div class="brand-mark"><i data-lucide="graduation-cap"></i></div><span>OffCampus</span></div>
+    <div class="auth-layout">
+      <div class="auth-story">
+        <span class="eyebrow">YOUR ACADEMIC COPILOT</span>
+        <h1>Make room for<br /><em>better learning.</em></h1>
+        <p>One calm space to organise classes, stay ahead of deadlines, plan your study time and get academic support.</p>
+        <div class="story-points">
+          <div><span class="story-icon sage"><i data-lucide="calendar-check"></i></span><span><b>Stay organised</b><small>Your timetable and assignments, together.</small></span></div>
+          <div><span class="story-icon pistachio"><i data-lucide="brain-circuit"></i></span><span><b>Study with purpose</b><small>Build a routine around your goals.</small></span></div>
+          <div><span class="story-icon blush"><i data-lucide="sparkles"></i></span><span><b>Learn with Nova</b><small>Get a helping hand with tough topics.</small></span></div>
+        </div>
+        <div class="auth-decoration"><span class="decor-circle one"></span><span class="decor-circle two"></span><span class="decor-leaf">✳</span></div>
+      </div>
+      <div class="auth-card card">
+        <div class="auth-tabs"><button class="auth-tab active" data-auth-tab="login">Sign in</button><button class="auth-tab" data-auth-tab="register">Create account</button></div>
+        <div id="login-panel">
+          <h2>Welcome back</h2><p class="muted">Pick up where you left off.</p>
+          <form id="login-form" class="form-stack">
+            <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@college.edu" required /></label>
+            <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required minlength="8" /></label>
+            <button class="btn btn-primary full" type="submit">Sign in <i data-lucide="arrow-right"></i></button>
+          </form>
+          <p class="auth-foot">New to OffCampus? <button class="link-button" data-auth-tab="register">Create an account</button></p>
+        </div>
+        <div id="register-panel" hidden>
+          <h2>Create your space</h2><p class="muted">Your academic organiser starts here.</p>
+          <form id="register-form" class="form-stack">
+            <label>Full name<input name="name" autocomplete="name" placeholder="Your full name" required minlength="2" /></label>
+            <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@college.edu" required /></label>
+            <label>Password<input name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8" /></label>
+            <div class="form-two"><label>College<input name="college" placeholder="College name" /></label><label>Semester<select name="semester"><option value="">Select</option><option>Semester 1</option><option>Semester 2</option><option>Semester 3</option><option>Semester 4</option><option>Semester 5</option><option>Semester 6</option><option>Semester 7</option><option>Semester 8</option></select></label></div>
+            <label>Department<input name="department" placeholder="e.g. Computer Engineering" /></label>
+            <button class="btn btn-primary full" type="submit">Create my account <i data-lucide="arrow-right"></i></button>
+          </form>
+          <p class="auth-foot">Already registered? <button class="link-button" data-auth-tab="login">Sign in</button></p>
+        </div>
+        <p class="security-note"><i data-lucide="shield-check"></i> Your academic data is private to your account.</p>
+      </div>
+    </div>
+    <div class="auth-bottom">OFFCAMPUS <span>·</span> YOUR ACADEMICS, IN ONE PLACE</div>
+  </section>
+
+  <div id="app-shell" class="app-shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard"><span class="brand-mark"><i data-lucide="graduation-cap"></i></span><span>OffCampus</span></a>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></button>
+        <button class="nav-item" data-page="timetable"><i data-lucide="calendar-clock"></i><span>My timetable</span></button>
+        <button class="nav-item" data-page="assignments"><i data-lucide="clipboard-check"></i><span>Assignments</span><span id="urgent-nav-count" class="nav-count" hidden>0</span></button>
+        <button class="nav-item" data-page="planner"><i data-lucide="brain-circuit"></i><span>Study planner</span></button>
+        <button class="nav-item" data-page="chat"><i data-lucide="bot"></i><span>Nova AI</span><span class="nav-new">AI</span></button>
+        <button class="nav-item" data-page="calendar"><i data-lucide="calendar-days"></i><span>Academic calendar</span></button>
+        <button class="nav-item" data-page="progress"><i data-lucide="chart-no-axes-combined"></i><span>My progress</span></button>
+        <button class="nav-item" data-page="notes"><i data-lucide="notebook-pen"></i><span>Digital notes</span></button>
+        <button class="nav-item" data-page="attendance"><i data-lucide="chart-pie"></i><span>Attendance</span></button>
+      </nav>
+      <div class="nav-caption preference-caption">PREFERENCES</div>
+      <nav class="side-nav"><button class="nav-item" data-page="settings"><i data-lucide="settings-2"></i><span>Profile & settings</span></button></nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip"><span class="tip-icon"><i data-lucide="sprout"></i></span><b>Small steps add up.</b><p>Make a little progress every day. Your future self will thank you.</p></div>
+        <div class="profile-mini"><div class="avatar" id="sidebar-avatar">OC</div><div class="profile-mini-text"><b id="sidebar-name">Student</b><small id="sidebar-email">student@email.com</small></div><button class="icon-btn mini-menu" data-page="settings" aria-label="Open settings"><i data-lucide="chevron-right"></i></button></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left"><button id="mobile-menu" class="icon-btn mobile-menu" aria-label="Toggle menu"><i data-lucide="menu"></i></button><div><div class="breadcrumb">Workspace <span>/</span> <b id="breadcrumb-current">Dashboard</b></div><div class="topbar-date" id="header-date"></div></div></div>
+        <div class="topbar-actions"><div class="global-search"><i data-lucide="search"></i><input id="global-search" placeholder="Search assignments, notes..." /></div><div class="notification-wrap"><button class="icon-btn notification-button" id="notification-button" aria-label="Notifications"><i data-lucide="bell"></i><span id="notification-dot" class="notification-dot" hidden></span></button><div id="notification-popover" class="notification-popover" hidden></div></div><div class="top-avatar" id="top-avatar">OC</div></div>
+      </header>
+      <div id="page-content" class="page-content" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
